@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Deepak Kumar Yadav - Android Developer Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Reset and base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background-color: #f5f5f5;
+      color: #202124;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    a {
+      color: #1a73e8;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    a:hover, a:focus {
+      color: #174ea6;
+      text-decoration: underline;
+      outline: none;
+    }
+    .container {
+      max-width: 900px;
+      margin: 2rem auto 4rem;
+      padding: 0 1rem;
+    }
+    header {
+      background-color: #ffffff;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 1rem 0;
+      margin-bottom: 2rem;
+    }
+    header .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    header h1 {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #3c4043;
+      letter-spacing: 0.05em;
+      margin: 0;
+    }
+    nav a {
+      margin-left: 1.5rem;
+      font-weight: 500;
+      font-size: 1rem;
+      color: #5f6368;
+      padding: 0.25rem 0;
+      border-bottom: 2px solid transparent;
+    }
+    nav a:hover, nav a:focus {
+      color: #1a73e8;
+      border-bottom-color: #1a73e8;
+      outline: none;
+    }
+    /* Section Titles */
+    h2 {
+      font-weight: 700;
+      font-size: 2rem;
+      color: #202124;
+      border-bottom: 3px solid #3ddc84;
+      padding-bottom: 0.25rem;
+      margin-bottom: 1.5rem;
+    }
+    h3 {
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: #202124;
+      margin-bottom: 0.5rem;
+    }
+    p {
+      margin-top: 0;
+      margin-bottom: 1rem;
+      color: #5f6368;
+      font-size: 1rem;
+    }
+    /* Personal Info */
+    .personal-info {
+      background: #fff;
+      padding: 1.5rem 2rem;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(60,64,67,.15), 0 4px 8px rgba(60,64,67,.1);
+      margin-bottom: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      font-weight: 500;
+      font-size: 1rem;
+      color: #202124;
+    }
+    .personal-info > div {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: nowrap;
+    }
+    .personal-info svg {
+      width: 20px;
+      height: 20px;
+      fill: #3ddc84;
+      flex-shrink: 0;
+    }
+    /* Profile Summary */
+    .profile-summary {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(60,64,67,.15), 0 4px 8px rgba(60,64,67,.1);
+      margin-bottom: 2rem;
+      font-size: 1rem;
+      color: #202124;
+      line-height: 1.5;
+    }
+    .profile-summary strong {
+      color: #3ddc84;
+    }
+    /* Skills */
+    .skills {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(60,64,67,.15), 0 4px 8px rgba(60,64,67,.1);
+      margin-bottom: 2rem;
+    }
+    .skills-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+      gap: 1rem 2rem;
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+      color: #202124;
+      font-weight: 500;
+    }
+    .skills-list li {
+      position: relative;
+      padding-left: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .skills-list li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #3ddc84;
+      font-weight: 700;
+    }
+    /* Experience */
+    .experience {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(60,64,67,.15), 0 4px 8px rgba(60,64,67,.1);
+      margin-bottom: 2rem;
+    }
+    .job {
+      margin-bottom: 2rem;
+    }
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .job-title {
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: #202124;
+      margin: 0;
+    }
+    .job-company {
+      font-weight: 500;
+      color: #5f6368;
+      margin: 0.25rem 0 0 0;
+    }
+    .job-date {
+      background-color: #3ddc84;
+      color: white;
+      font-weight: 700;
+      font-size: 0.875rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      white-space: nowrap;
+      margin-top: 0.25rem;
+      user-select: none;
+    }
+    .job-description {
+      margin: 0;
+      padding-left: 1.5rem;
+      list-style-type: disc;
+      color: #202124;
+      font-weight: 500;
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+    .job-description li {
+      margin-bottom: 0.5rem;
+    }
+    /* Projects & Achievements */
+    .projects {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(60,64,67,.15), 0 4px 8px rgba(60,64,67,.1);
+      margin-bottom: 2rem;
+    }
+    .project-list {
+      list-style: disc;
+      padding-left: 1.5rem;
+      margin: 0;
+      font-weight: 500;
+      font-size: 1rem;
+      color: #202124;
+    }
+    .project-list li {
+      margin-bottom: 0.75rem;
+    }
+    /* Education */
+    .education {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(60,64,67,.15), 0 4px 8px rgba(60,64,67,.1);
+      margin-bottom: 2rem;
+      font-weight: 500;
+      font-size: 1rem;
+      color: #202124;
+    }
+    .education p {
+      margin: 0.25rem 0;
+    }
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 1rem 1rem 2rem;
+      color: #5f6368;
+      font-size: 0.9rem;
+      user-select: none;
+    }
+    /* Responsive */
+    @media (max-width: 600px) {
+      .job-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .job-date {
+        margin-top: 0.5rem;
+      }
+      header .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+      nav a {
+        margin-left: 0;
+        margin-right: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>Deepak Kumar Yadav</h1>
+      <nav aria-label="Primary navigation">
+        <a href="#profile-summary">Profile</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" role="main">
+    <!-- Personal Information -->
+    <section class="personal-info" aria-label="Personal Information">
+      <div>📞 +91 85669 29404</div>
+      <div>✉️ <a href="mailto:07deepakdy@gmail.com">07deepakdy@gmail.com</a></div>
+      <div>🔗 <a href="https://linkedin.com/in/07deepakdy" target="_blank" rel="noopener">linkedin.com/in/07deepakdy</a></div>
+    </section>
+
+    <!-- Profile Summary -->
+    <section id="profile-summary" class="profile-summary" aria-label="Profile Summary">
+      <p><strong>Results-driven Android Developer</strong> with 4+ years of experience in building and maintaining high-performance mobile applications. Skilled in Jetpack Compose, Material Design 3, and Clean Architecture, with a proven ability to design scalable solutions, integrate advanced APIs, and deliver user-centric apps that consistently achieve 4.5★+ Play Store ratings.</p>
+      <p>Recognized for reducing crash rates by 90%, improving engagement by 40% through AI integrations, and leading UI/UX innovations that boosted downloads by 20%. Passionate about leveraging AI, cloud technologies, and modern Android frameworks to craft impactful mobile experiences.</p>
+    </section>
+
+    <!-- Technical Skills -->
+    <section id="skills" class="skills" aria-label="Technical Skills">
+      <h2>Technical Skills</h2>
+      <ul class="skills-list">
+        <li><strong>Programming Languages:</strong> Kotlin, Java, C++, XML</li>
+        <li><strong>Databases:</strong> SQLite, Firebase Realtime Database</li>
+        <li><strong>Android Development:</strong> Android SDK, Android Jetpack, Jetpack Compose, Material Design 3</li>
+        <li><strong>Architecture & Components:</strong> MVVM, MVC, Clean Architecture, ViewModel, LiveData, Room, Navigation Components</li>
+        <li><strong>APIs & Tools:</strong> RESTful APIs, Zoom API, ChatGPT API, Firebase, Google Cloud Platform, Microsoft Azure</li>
+        <li><strong>Developer Tools:</strong> Android Studio, Git, Play Console, Postman</li>
+      </ul>
+    </section>
+
+    <!-- Professional Experience -->
+    <section id="experience" class="experience" aria-label="Professional Experience">
+      <h2>Professional Experience</h2>
+
+      <article class="job" aria-labelledby="job1-title">
+        <div class="job-header">
+          <div>
+            <h3 id="job1-title" class="job-title">Android Developer</h3>
+            <p class="job-company">TCY Learning Solutions (P) Ltd. – Ludhiana, India</p>
+          </div>
+          <div class="job-date" aria-label="March 2023 to Present">Mar 2023 – Present</div>
+        </div>
+        <ul class="job-description">
+          <li>Designed and maintained production-grade Android apps using Jetpack Compose, Material Design 3, and MVVM.</li>
+          <li>Integrated Zoom API to support 500+ live classes monthly.</li>
+          <li>Implemented ChatGPT API to build an AI chatbot, increasing user engagement by 40%.</li>
+          <li>Built a native Android version of the PTE platform, increasing engagement by 30%.</li>
+          <li>Led UI/UX modernization, boosting downloads by 20% and achieving 4.5★+ Play Store ratings.</li>
+          <li>Reduced crash rates by 90% (from 2.7★ to 4.5★).</li>
+          <li>Engineered an AI-powered OMR/OCR sheet checker with 99.9% accuracy using Microsoft Azure Cognitive Services.</li>
+          <li>Managed 300+ apps through Play Console, ensuring policy compliance and maintaining quality.</li>
+        </ul>
+      </article>
+
+      <article class="job" aria-labelledby="job2-title">
+        <div class="job-header">
+          <div>
+            <h3 id="job2-title" class="job-title">Android Developer Trainee</h3>
+            <p class="job-company">Klevvrtech (P) Ltd. – Mohali, India</p>
+          </div>
+          <div class="job-date" aria-label="February 2020 to February 2022">Feb 2020 – Feb 2022</div>
+        </div>
+        <ul class="job-description">
+          <li>Delivered 10+ Android applications for e-commerce, restaurant, and ERP domains.</li>
+          <li>Developed scalable features using Kotlin & Java in MVVM/Clean Architecture.</li>
+          <li>Participated in the entire SDLC including requirement gathering, development, QA, and deployment.</li>
+          <li>Collaborated with cross-functional Agile teams (QA, PM, Designers) to ensure timely delivery.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- Projects & Achievements -->
+    <section id="projects" class="projects" aria-label="Personal Projects and Achievements">
+      <h2>Personal Projects & Achievements</h2>
+      <ul class="project-list">
+        <li>National Hackathon Finalist – Designed a sanitation awareness app aligned with the Swachh Bharat Mission.</li>
+        <li>Internship (Manair Overseas Pvt. Ltd.) – Developed Android apps to support business operations.</li>
+      </ul>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="education" aria-label="Education">
+      <h2>Education</h2>
+      <p><strong>Bachelor of Engineering (Electronics & Communication)</strong></p>
+      <p>Giani Zail Singh Campus College of Engineering & Technology – Bathinda, India</p>
+      <p>Aug 2016 – 2020</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2024 Deepak Kumar Yadav. All rights reserved.</p>
+  </footer>
+</body>
+</html>
