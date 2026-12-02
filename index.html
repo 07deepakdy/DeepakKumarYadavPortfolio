@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deepak Kumar Yadav — Android Developer</title>
+<meta name="description" content="Android Developer with 6+ years building native apps in Kotlin, Jetpack Compose, MVVM and Clean Architecture.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff;--bg2:#f8f9fa;--card:#fff;--text:#202124;--muted:#5f6368;--line:#dadce0;
+  --link:#1a73e8;--green:#3ddc84;--navy:#073042;--chip:#e6f4ea;--chip-t:#137333;
+  --shadow:0 1px 2px rgba(60,64,67,.3),0 1px 3px 1px rgba(60,64,67,.15);
+  --shadow-h:0 1px 3px rgba(60,64,67,.3),0 4px 8px 3px rgba(60,64,67,.15);
+}
+html.dark{
+  --bg:#131314;--bg2:#1e1f20;--card:#1e1f20;--text:#e3e3e3;--muted:#a8abaf;--line:#3c4043;
+  --link:#8ab4f8;--chip:#0f3d22;--chip-t:#81c995;
+  --shadow:0 1px 2px #0008,0 1px 3px 1px #0006;--shadow-h:0 2px 6px #000a,0 6px 12px 4px #0007;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;transition:background .2s,color .2s}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.ms{font-family:"Material Symbols Outlined";font-weight:normal;font-style:normal;font-size:24px;line-height:1;display:inline-block;font-feature-settings:"liga";-webkit-font-smoothing:antialiased}
+html:not(.icons) .ms{width:0;overflow:hidden;visibility:hidden}
+
+.hdr{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;gap:20px;height:64px;max-width:none}
+.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:500;letter-spacing:-.01em;white-space:nowrap}
+.brand .mark{width:40px;height:24px;flex:none;overflow:visible}
+.nav{display:flex;height:100%;margin-left:12px}
+.nav a{display:flex;align-items:center;padding:0 14px;font-size:14px;font-weight:500;color:var(--muted);border-bottom:2px solid transparent}
+.nav a:hover{color:var(--text);border-color:var(--green)}
+.hdr .end{margin-left:auto;display:flex;align-items:center;gap:6px}
+.iconbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--muted);background:none;border:0;cursor:pointer}
+.iconbtn:hover{background:var(--bg2)}
+.signin{color:var(--link);font-weight:500;font-size:15px;padding:8px 14px;border-radius:4px}
+.signin:hover{background:var(--bg2)}
+
+.hero{position:relative;background:#0d0f0e;color:#fff;overflow:hidden}
+.hero .wrap{position:relative;z-index:2;min-height:480px;display:flex;flex-direction:column;justify-content:center;padding-top:60px;padding-bottom:60px}
+.hero .glow{position:absolute;inset:0;background:radial-gradient(60% 80% at 80% 60%,#1d6b52 0%,#0d2b23 45%,transparent 75%),radial-gradient(40% 50% at 15% 100%,#123d30 0%,transparent 70%)}
+.bot{position:absolute;right:6%;bottom:-120px;width:460px;height:360px;z-index:1;opacity:.95}
+.bot .head{position:absolute;bottom:0;width:100%;height:100%;border-radius:230px 230px 40px 40px;
+  background:radial-gradient(70% 60% at 35% 25%,#b7ffe4cc 0%,#4ee0b0aa 25%,#178a73aa 55%,#0b3b34 100%);
+  box-shadow:inset -20px -30px 60px #04221d,inset 20px 20px 50px #d6fff355,0 0 80px #2fd6a044}
+.bot .eye{position:absolute;top:120px;width:38px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6a7c79 0 12%,#060807 30%)}
+.bot .eye.l{left:130px}.bot .eye.r{right:130px}
+.bot .ant{position:absolute;top:-80px;width:34px;height:120px;border-radius:30px;background:linear-gradient(90deg,#1c8a73,#8ff5d2 45%,#1c8a73);box-shadow:0 0 30px #2fd6a055}
+.bot .ant.l{left:90px;transform:rotate(-28deg)}.bot .ant.r{right:90px;transform:rotate(28deg)}
+.hero .kicker{font-size:15px;color:var(--green);font-weight:500;margin-bottom:10px}
+.hero h1{font-size:clamp(34px,5vw,60px);font-weight:400;line-height:1.1;letter-spacing:-.02em;max-width:620px}
+.hero p{font-size:18px;color:#c4c7c5;max-width:520px;margin:18px 0 28px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 24px;border-radius:999px;font-weight:500;font-size:15px;transition:.15s}
+.btn.green{background:var(--green);color:var(--navy)}
+.btn.green:hover{background:#5ee69b;box-shadow:0 2px 10px #3ddc8466}
+.btn.line{border:1px solid var(--line);color:var(--link)}
+
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:40px auto 0}
+.action{display:flex;align-items:center;gap:20px;padding:20px 28px;border-radius:999px;background:var(--card);box-shadow:var(--shadow);transition:box-shadow .2s}
+.action:hover{box-shadow:var(--shadow-h)}
+.action .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;font-weight:700}
+.action b{font-weight:500;font-size:17px;flex:1;min-width:0;overflow-wrap:anywhere}
+.action .ms.trail{color:var(--muted)}
+
+section{padding:72px 0 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.sh h2{font-size:32px;font-weight:400;letter-spacing:-.01em}
+.sh p{color:var(--muted);margin-top:4px}
+.more{color:var(--link);font-weight:500;display:inline-flex;align-items:center;gap:4px;font-size:15px}
+.more:hover{text-decoration:underline}
+.label{display:inline-block;font-size:12px;font-weight:500;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.label.new{color:var(--chip-t);background:var(--chip);padding:2px 8px;border-radius:4px;align-self:flex-start}
+
+.featured{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.feat{border-radius:24px;overflow:hidden;background:var(--card);box-shadow:var(--shadow);display:flex;flex-direction:column;transition:box-shadow .2s}
+.feat:hover{box-shadow:var(--shadow-h)}
+.feat .art{height:220px;display:flex;align-items:center;justify-content:center}
+.feat .art b{font-size:clamp(56px,8vw,88px);font-weight:500;letter-spacing:-.03em}
+.feat .body{padding:24px 28px 28px;display:flex;flex-direction:column;flex:1}
+.feat h3{font-size:24px;font-weight:400;margin:6px 0 10px}
+.feat p{color:var(--muted);flex:1}
+.feat .more{margin-top:18px}
+
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:var(--card);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:var(--shadow-h);transform:translateY(-2px)}
+.card .art{height:140px;display:grid;place-items:center}
+.card .art .ms{font-size:56px}
+.card .body{padding:20px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:19px;font-weight:500;margin:6px 0}
+.card p{color:var(--muted);font-size:14px;flex:1}
+.card .links{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:14px}
+.card .more{font-size:14px}
+
+.band{background:var(--bg2);padding:56px 0;margin-top:72px}
+.band section{padding:0}
+.blogs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.blog{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:24px;display:flex;flex-direction:column}
+.blog .top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.blog .logo{width:56px;height:56px;border-radius:14px;background:#fff;border:1px solid var(--line);overflow:hidden;flex:none}
+.blog .logo img{width:100%;height:100%;object-fit:contain;transform:scale(1.25)}
+.blog h3{font-size:18px;font-weight:500;line-height:1.3}
+.blog .when{font-size:13px;color:var(--muted)}
+.blog .role{font-weight:500;color:var(--chip-t);font-size:14px;margin-bottom:10px}
+.blog ul{padding-left:18px;color:var(--muted);font-size:14px;flex:1}
+.blog li{margin-bottom:6px}
+.blog .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:500;padding:5px 12px;border-radius:999px;border:1px solid var(--line);color:var(--link)}
+.pill:hover{background:var(--bg2)}
+.pill .ms{font-size:16px}
+
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tool{border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--card)}
+.tool .label{margin-bottom:10px}
+.tool h3{font-size:18px;font-weight:500;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.tool h3 .ms{color:var(--chip-t)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;padding:4px 10px;border-radius:8px;background:var(--bg2)}
+
+.explore{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.ex{display:block;padding:24px;border-radius:20px;border:1px solid var(--line);background:var(--card);transition:.2s}
+a.ex:hover{box-shadow:var(--shadow-h);border-color:transparent}
+.ex .ms{font-size:32px;color:var(--chip-t);margin-bottom:12px}
+.ex h3{font-size:18px;font-weight:500;margin-bottom:6px}
+.ex p{color:var(--muted);font-size:14px}
+
+.news{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.nw{border-top:3px solid var(--green);padding-top:16px}
+.nw h3{font-size:17px;font-weight:500;margin:6px 0}
+.nw .when{font-size:13px;color:var(--muted)}
+
+.cta{margin-top:80px;background:var(--navy);color:#fff}
+.cta .wrap{padding-top:56px;padding-bottom:56px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta h2{font-size:34px;font-weight:400}
+.cta p{color:#b4c8d1;margin-top:6px}
+.cta .row{display:flex;gap:10px;flex-wrap:wrap}
+.cta .btn.line{color:#fff;border-color:#ffffff55}
+.cta .btn.line:hover{background:#ffffff14}
+footer{background:var(--bg2);color:var(--muted);font-size:14px}
+footer .wrap{padding-top:40px;padding-bottom:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+footer h4{color:var(--text);font-size:14px;font-weight:500;margin-bottom:10px}
+footer a{display:block;padding:3px 0;overflow-wrap:anywhere}
+footer a:hover{color:var(--link)}
+footer .legal{border-top:1px solid var(--line);padding-top:18px;padding-bottom:18px;display:block;font-size:13px}
+
+@media(max-width:1000px){
+  .nav{display:none}
+  .grid4,.explore,.news{grid-template-columns:1fr 1fr}
+  .blogs,.tools{grid-template-columns:1fr}
+  .bot{opacity:.35;right:-120px}
+}
+@media(max-width:700px){
+  .actions,.featured,.grid4,.explore,.news{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr 1fr}
+  .hero .wrap{min-height:420px}
+  .action{padding:16px 20px;gap:14px}
+  .brand{font-size:18px}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr"><div class="wrap">
+  <a href="#" class="brand"><svg class="mark" viewBox="0 0 48 28" aria-hidden="true"><path d="M13 5 9 -1M35 5l4-6" stroke="#3ddc84" stroke-width="2.4" stroke-linecap="round"/><path d="M2 27a22 22 0 0 1 44 0z" fill="#3ddc84"/><circle cx="15" cy="18" r="2.2" fill="#fff"/><circle cx="33" cy="18" r="2.2" fill="#fff"/></svg>Deepak Kumar Yadav</a>
+  <nav class="nav">
+    <a href="#featured">Impact</a>
+    <a href="#apps">Apps</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#explore">More</a>
+  </nav>
+  <div class="end">
+    <a class="iconbtn" href="https://github.com/07deepakdy" target="_blank" rel="noopener" title="GitHub"><span class="ms">code</span></a>
+    <button class="iconbtn" id="theme" title="Toggle dark theme"><span class="ms">light_mode</span></button>
+    <a class="signin" href="#contact">Contact</a>
+  </div>
+</div></header>
+
+<div class="hero">
+  <div class="glow"></div>
+  <div class="bot" aria-hidden="true"><div class="ant l"></div><div class="ant r"></div><div class="head"><div class="eye l"></div><div class="eye r"></div></div></div>
+  <div class="wrap">
+    <div class="kicker">Android Developer · 6+ years · Open to new roles</div>
+    <h1>Deepak Kumar Yadav builds high-quality Android apps.</h1>
+    <p>Kotlin, Jetpack Compose, MVVM and Clean Architecture — apps that are stable, fast and loved on Google Play.</p>
+    <div><a class="btn green" href="#apps">See my apps</a></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="actions">
+    <a class="action" href="Android_resume_deepak.pdf" download>
+      <span class="ic" style="background:#e6f4ea;color:#137333"><span class="ms">description</span></span>
+      <b>Download Résumé</b><span class="ms trail">get_app</span></a>
+    <a class="action" href="https://www.linkedin.com/in/deepakkumaryadav07" target="_blank" rel="noopener">
+      <span class="ic" style="background:#e8f0fe;color:#1967d2">in</span>
+      <b>View LinkedIn profile</b><span class="ms trail">launch</span></a>
+    <a class="action" href="https://github.com/07deepakdy" target="_blank" rel="noopener">
+      <span class="ic" style="background:#f1f3f4;color:#202124"><span class="ms">code</span></span>
+      <b>Browse GitHub</b><span class="ms trail">launch</span></a>
+    <a class="action" href="mailto:07deepakdy@gmail.com">
+      <span class="ic" style="background:#fce8e6;color:#c5221f"><span class="ms">mail</span></span>
+      <b>Email me</b><span class="ms trail">send</span></a>
+  </div>
+
+  <section id="featured">
+    <div class="featured">
+      <a class="feat" href="#experience">
+        <div class="art" style="background:linear-gradient(135deg,#073042,#0e5a4a);color:var(--green)"><b>−90%</b></div>
+        <div class="body">
+          <span class="label">Featured</span>
+          <h3>Cutting crash rates by 90% with Clean Architecture</h3>
+          <p>At TCY Learning Solutions I led the migration of legacy Android code to MVVM and Clean Architecture with Kotlin, Hilt and Coroutines — and crash rates dropped by 90%.</p>
+          <span class="more">Read experience <span class="ms">arrow_forward</span></span>
+        </div>
+      </a>
+      <a class="feat" href="#apps">
+        <div class="art" style="background:linear-gradient(135deg,#eff7cf,#c9f1dd);color:#073042"><b>2.7 → 4.5★</b></div>
+        <div class="body">
+          <span class="label">Featured</span>
+          <h3>Raising a Play Store rating from 2.7 to 4.5</h3>
+          <p>Performance tuning, stability work and an AI chatbot (+40% engagement) turned a poorly rated app into one users recommend. Plus 99.9% OMR accuracy and 300+ apps managed.</p>
+          <span class="more">See the apps <span class="ms">arrow_forward</span></span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section id="apps">
+    <div class="sh"><div><h2>Apps & projects</h2><p>Selected work, live on Google Play and on GitHub.</p></div></div>
+    <div class="grid4">
+      <div class="card">
+        <div class="art" style="background:#eff7cf;color:#073042"><span class="ms">confirmation_number</span></div>
+        <div class="body"><span class="label new">New</span><h3>QTickets</h3>
+          <p>Ticketing app with ICICI, Tamara and Benefit payment gateways and FCM notifications.</p>
+          <div class="links"><a class="more" href="https://play.google.com/store/apps/details?id=com.mobile.android.qticketsapp&amp;hl=en_IN" target="_blank" rel="noopener">Google Play</a></div></div>
+      </div>
+      <div class="card">
+        <div class="art" style="background:#d7effe;color:#073042"><span class="ms">school</span></div>
+        <div class="body"><span class="label">Featured</span><h3>TCY learning apps</h3>
+          <p>BetterThink, TCY Online and My Coach — live Zoom classes (500+/month), tests and AI tutoring.</p>
+          <div class="links">
+            <a class="more" href="https://play.google.com/store/apps/details?id=com.TCYonline.android.BetterThink&amp;hl=en_IN" target="_blank" rel="noopener">BetterThink</a>
+            <a class="more" href="https://play.google.com/store/apps/details?id=com.TCYonline.android.examprep&amp;hl=en_IN" target="_blank" rel="noopener">TCY Online</a>
+            <a class="more" href="https://play.google.com/store/apps/details?id=com.TCYonline.android.tcyclassrooms&amp;hl=en_IN" target="_blank" rel="noopener">My Coach</a></div></div>
+      </div>
+      <div class="card">
+        <div class="art" style="background:#c9f1dd;color:#073042"><span class="ms">smart_toy</span></div>
+        <div class="body"><span class="label">Featured</span><h3>AI Chatbot App</h3>
+          <p>ChatGPT-powered assistant built with Compose, Coroutines and Retrofit — +40% engagement.</p>
+          <div class="links"><a class="more" href="https://github.com/07deepakdy" target="_blank" rel="noopener">GitHub</a></div></div>
+      </div>
+      <div class="card">
+        <div class="art" style="background:#fde7d9;color:#073042"><span class="ms">document_scanner</span></div>
+        <div class="body"><span class="label">Featured</span><h3>OMR Scanner App</h3>
+          <p>Offline-first scanner with Room, WorkManager, Hilt and Azure — 99.9% accuracy.</p>
+          <div class="links"><a class="more" href="https://github.com/07deepakdy" target="_blank" rel="noopener">GitHub</a></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="band"><div class="wrap">
+  <section id="experience">
+    <div class="sh"><div><h2>Experience</h2><p>Six years of building and shipping native Android apps.</p></div>
+      <a class="more" href="https://www.linkedin.com/in/deepakkumaryadav07" target="_blank" rel="noopener">Go to LinkedIn <span class="ms">arrow_forward</span></a></div>
+    <div class="blogs">
+      <div class="blog">
+        <div class="top"><span class="logo"><img src="logos/360bytes.jpg" alt="360 Bytes logo"></span>
+          <div><h3>360 Bytes Tech Ventures</h3><div class="when">Mar 2026 – Present · Mohali</div></div></div>
+        <div class="role">Android Developer</div>
+        <ul>
+          <li>Native features in Kotlin, Compose, MVVM and Clean Architecture.</li>
+          <li>ICICI, Tamara and Benefit payment gateway integration.</li>
+          <li>Retrofit, OkHttp, Coroutines, Flow and Hilt; FCM push notifications.</li>
+          <li>Testing with JUnit, MockK and Espresso; Play Store releases.</li>
+        </ul>
+        <div class="links"><a class="pill" href="https://play.google.com/store/apps/details?id=com.mobile.android.qticketsapp&amp;hl=en_IN" target="_blank" rel="noopener"><span class="ms">shop</span>QTickets</a></div>
+      </div>
+      <div class="blog">
+        <div class="top"><span class="logo"><img src="logos/tcy.png" alt="TCY Online logo"></span>
+          <div><h3>TCY Learning Solutions</h3><div class="when">Mar 2022 – Mar 2026 · Ludhiana</div></div></div>
+        <div class="role">Android Developer</div>
+        <ul>
+          <li>Migrated to MVVM + Clean Architecture — 90% fewer crashes.</li>
+          <li>Play Store rating raised from 2.7 to 4.5.</li>
+          <li>ChatGPT chatbot (+40% engagement); Azure OCR/OMR at 99.9%.</li>
+          <li>Zoom SDK (500+ sessions/month); 300+ production apps managed.</li>
+        </ul>
+        <div class="links">
+          <a class="pill" href="https://play.google.com/store/apps/details?id=com.TCYonline.android.BetterThink&amp;hl=en_IN" target="_blank" rel="noopener"><span class="ms">shop</span>BetterThink</a>
+          <a class="pill" href="https://play.google.com/store/apps/details?id=com.TCYonline.android.examprep&amp;hl=en_IN" target="_blank" rel="noopener"><span class="ms">shop</span>TCY Online</a>
+          <a class="pill" href="https://play.google.com/store/apps/details?id=com.TCYonline.android.tcyclassrooms&amp;hl=en_IN" target="_blank" rel="noopener"><span class="ms">shop</span>My Coach</a>
+        </div>
+      </div>
+      <div class="blog">
+        <div class="top"><span class="logo"><img src="logos/klevvrtech.jpg" alt="Klevvrtech logo"></span>
+          <div><h3>Klevvrtech</h3><div class="when">Feb 2020 – Feb 2022</div></div></div>
+        <div class="role">Android Developer Trainee</div>
+        <ul>
+          <li>Built and maintained 10+ Android apps in e-commerce and ERP.</li>
+          <li>Kotlin, Java and MVVM; REST API integrations and reusable UI components.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div></div>
+
+<div class="wrap">
+  <section id="skills">
+    <div class="sh"><div><h2>Skills & tools</h2><p>The modern Android stack I use to build high-quality apps.</p></div></div>
+    <div class="tools">
+      <div class="tool"><span class="label">Core</span><h3><span class="ms">terminal</span>Languages</h3><div class="tags"><span>Kotlin</span><span>Java</span><span>SQL</span><span>C++</span></div></div>
+      <div class="tool"><span class="label">UI</span><h3><span class="ms">phone_android</span>Android & Compose</h3><div class="tags"><span>Android SDK</span><span>Jetpack Compose</span><span>XML</span><span>Material 3</span><span>Navigation</span><span>Lifecycle</span></div></div>
+      <div class="tool"><span class="label">Design</span><h3><span class="ms">account_tree</span>Architecture</h3><div class="tags"><span>MVVM</span><span>MVI</span><span>Clean Architecture</span><span>SOLID</span><span>Repository</span><span>Multi-module</span></div></div>
+      <div class="tool"><span class="label">Jetpack</span><h3><span class="ms">extension</span>Libraries</h3><div class="tags"><span>Coroutines</span><span>Flow</span><span>Retrofit</span><span>OkHttp</span><span>Room</span><span>WorkManager</span></div></div>
+      <div class="tool"><span class="label">Quality</span><h3><span class="ms">bug_report</span>DI & testing</h3><div class="tags"><span>Hilt</span><span>Dagger 2</span><span>Koin</span><span>JUnit 5</span><span>MockK</span><span>Espresso</span></div></div>
+      <div class="tool"><span class="label">Services</span><h3><span class="ms">cloud</span>Firebase, cloud & AI</h3><div class="tags"><span>FCM</span><span>Crashlytics</span><span>Analytics</span><span>GCP</span><span>Azure</span><span>ChatGPT</span><span>Gemini</span><span>ML Kit</span><span>Git · CI/CD</span></div></div>
+    </div>
+  </section>
+
+  <section id="explore">
+    <div class="sh"><div><h2>Explore more</h2></div></div>
+    <div class="explore">
+      <a class="ex" href="https://www.credential.net/b6eeda92-1b72-43a5-88b4-e3b3cbd88fad" target="_blank" rel="noopener"><span class="ms">workspace_premium</span><h3>Certification</h3><p>Google Play Academy — Store Listing Certificate.</p></a>
+      <a class="ex" href="https://github.com/07deepakdy" target="_blank" rel="noopener"><span class="ms">code</span><h3>Sample code</h3><p>Projects and experiments on GitHub.</p></a>
+      <a class="ex" href="#apps"><span class="ms">shop</span><h3>Apps on Google Play</h3><p>QTickets, BetterThink, TCY Online and My Coach.</p></a>
+      <div class="ex"><span class="ms">school</span><h3>Education</h3><p>B.E. Electronics & Communication, Giani Zail Singh Campus College of Engg. & Tech. (2016–2020).</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sh"><div><h2>Career timeline</h2><p>Where I've been, most recent first.</p></div></div>
+    <div class="news">
+      <div class="nw"><span class="label">Now</span><h3>Android Developer at 360 Bytes</h3><div class="when">Mar 2026</div></div>
+      <div class="nw"><span class="label">Milestone</span><h3>Play rating 2.7 → 4.5 at TCY</h3><div class="when">2022 – 2026</div></div>
+      <div class="nw"><span class="label">Role</span><h3>Android Developer Trainee at Klevvrtech</h3><div class="when">Feb 2020</div></div>
+      <div class="nw"><span class="label">Education</span><h3>B.E. Electronics & Communication</h3><div class="when">2016 – 2020</div></div>
+    </div>
+  </section>
+</div>
+
+<div class="cta" id="contact"><div class="wrap">
+  <div><h2>Hiring an Android developer?</h2><p>Open to on-site, hybrid and remote roles · Mohali, Punjab</p></div>
+  <div class="row">
+    <a class="btn green" href="mailto:07deepakdy@gmail.com"><span class="ms">mail</span>07deepakdy@gmail.com</a>
+    <a class="btn line" href="tel:+918566929404"><span class="ms">call</span>+91 85669 29404</a>
+  </div>
+</div></div>
+
+<footer>
+  <div class="wrap">
+    <div><h4>Profile</h4><a href="https://www.linkedin.com/in/deepakkumaryadav07" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/07deepakdy" target="_blank" rel="noopener">GitHub</a><a href="Android_resume_deepak.pdf" download>Résumé (PDF)</a></div>
+    <div><h4>Apps</h4><a href="https://play.google.com/store/apps/details?id=com.mobile.android.qticketsapp&amp;hl=en_IN" target="_blank" rel="noopener">QTickets</a><a href="https://play.google.com/store/apps/details?id=com.TCYonline.android.BetterThink&amp;hl=en_IN" target="_blank" rel="noopener">BetterThink</a><a href="https://play.google.com/store/apps/details?id=com.TCYonline.android.examprep&amp;hl=en_IN" target="_blank" rel="noopener">TCY Online</a><a href="https://play.google.com/store/apps/details?id=com.TCYonline.android.tcyclassrooms&amp;hl=en_IN" target="_blank" rel="noopener">My Coach</a></div>
+    <div><h4>Sections</h4><a href="#featured">Impact</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#explore">Explore</a></div>
+    <div><h4>Contact</h4><a href="mailto:07deepakdy@gmail.com">07deepakdy@gmail.com</a><a href="tel:+918566929404">+91 85669 29404</a><a href="https://www.credential.net/b6eeda92-1b72-43a5-88b4-e3b3cbd88fad" target="_blank" rel="noopener">Certificate</a></div>
+  </div>
+  <div class="wrap legal">© 2026 Deepak Kumar Yadav · Android Developer · Mohali, Punjab</div>
+</footer>
+
+<script>
+  document.fonts.load('24px "Material Symbols Outlined"','home').then(f=>{if(f.length)document.documentElement.classList.add('icons')});
+  const root=document.documentElement,t=document.getElementById('theme');
+  const setIcon=()=>t.firstElementChild.textContent=root.classList.contains('dark')?'dark_mode':'light_mode';
+  try{if(localStorage.theme==='dark')root.classList.add('dark')}catch(e){}
+  setIcon();
+  t.onclick=()=>{const d=root.classList.toggle('dark');try{localStorage.theme=d?'dark':'light'}catch(e){}setIcon()};
+</script>
+</body>
+</html>
